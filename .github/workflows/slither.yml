@@ -10,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Solidity Compiler
-  run: |
-    sudo add-apt-repository ppa:ethereum/ethereum -y
-    sudo apt-get update
-    sudo apt-get install solc -y
+        run: |
+           sudo add-apt-repository ppa:ethereum/ethereum -y
+           sudo apt-get update
+           sudo apt-get install solc -y
 
       - name: Run Slither
         run: |
