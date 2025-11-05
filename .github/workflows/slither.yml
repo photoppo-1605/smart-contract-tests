@@ -9,11 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Slither
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y python3 python3-pip solc
-          pip3 install slither-analyzer
+      - name: Install Solidity Compiler
+  run: |
+    sudo add-apt-repository ppa:ethereum/ethereum -y
+    sudo apt-get update
+    sudo apt-get install solc -y
 
       - name: Run Slither
         run: |
