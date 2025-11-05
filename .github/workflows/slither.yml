@@ -1,44 +1,26 @@
-name: Slither static analysis
+name: Slither
 
-on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: [push, pull_request]
 
 jobs:
   slither:
-    name: Run Slither (static analysis)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v4
 
-      - name: Create results directory
-        run: mkdir -p slither-results
-
-      # Run Slither using the official container image (workspace auto-mounted at /github/workspace).
-      # The container will run slither scanning the repo. It writes a JSON report to slither-results/slither.json.
-      - name: Run Slither (container)
-        uses: docker://trailofbits/slither:latest
-        with:
-          entrypoint: /bin/sh
-          args: -c "slither --json /github/workspace/slither-results/slither.json /github/workspace || true"
-
-      - name: Show short Slither summary (first lines)
+      - name: Install Slither
         run: |
-          if [ -f slither-results/slither.json ]; then
-            echo "Slither JSON found. Top 120 lines:"
-            head -n 120 slither-results/slither.json || true
-          else
-            echo "No slither results found."
-          fi
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip solc
+          pip3 install slither-analyzer
 
-      - name: Upload Slither JSON artifact
+      - name: Run Slither
+        run: |
+          mkdir -p slither-results
+          slither . --json slither-results/slither.json || true
+
+      - name: Upload Report
         uses: actions/upload-artifact@v4
         with:
           name: slither-results
