@@ -11,9 +11,14 @@ jobs:
 
       - name: Install Solidity Compiler
         run: |
-           sudo add-apt-repository ppa:ethereum/ethereum -y
-           sudo apt-get update
-           sudo apt-get install solc -y
+          sudo add-apt-repository ppa:ethereum/ethereum -y
+          sudo apt-get update
+          sudo apt-get install solc -y
+
+      - name: Install Slither
+        run: |
+          sudo apt-get install python3-pip -y
+          pip3 install slither-analyzer
 
       - name: Run Slither
         run: |
@@ -23,5 +28,5 @@ jobs:
       - name: Upload Report
         uses: actions/upload-artifact@v4
         with:
-          name: slither-results
+          name: slither-report
           path: slither-results/slither.json
